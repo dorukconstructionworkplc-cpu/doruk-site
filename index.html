@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doruk Construction Work PLC</title>
+<style>
+:root{
+  --bg:#f7f5f2; --surface:#ffffff; --text:#1c1a17; --muted:#6b645c;
+  --accent:#c4661f; --accent-dark:#9c4e14; --line:#e3ddd4; --input-bg:#ffffff;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15130f; --surface:#1f1c17; --text:#f2ede6; --muted:#a89c8c;
+    --accent:#e2812f; --accent-dark:#f0974a; --line:#332e26; --input-bg:#272219;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15130f; --surface:#1f1c17; --text:#f2ede6; --muted:#a89c8c;
+  --accent:#e2812f; --accent-dark:#f0974a; --line:#332e26; --input-bg:#272219;
+  color-scheme: dark;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;}
+html{ box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
+body{line-height:1.5;}
+.wrap{max-width:640px;margin:0 auto;padding:36px 20px 60px;}
+header{margin-bottom:28px;}
+.company{font-size:1.5rem;font-weight:700;letter-spacing:.2px;margin:0;}
+.tagline{color:var(--muted);margin:4px 0 0;font-size:.95rem;}
+.services{margin:22px 0 28px;padding:0;list-style:none;}
+.services li{padding:6px 0 6px 22px;position:relative;font-size:.98rem;}
+.services li::before{content:"—";position:absolute;left:0;color:var(--accent);}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;margin-bottom:22px;}
+.card h2{margin:0 0 4px;font-size:1.05rem;}
+.card p.sub{margin:0 0 18px;color:var(--muted);font-size:.9rem;}
+label{display:block;font-size:.85rem;font-weight:600;margin:14px 0 6px;}
+label:first-of-type{margin-top:0;}
+select, textarea, input[type=text]{
+  width:100%;padding:11px 12px;border-radius:8px;border:1px solid var(--line);
+  background:var(--input-bg);color:var(--text);font-size:1rem;font-family:inherit;
+}
+textarea{min-height:80px;resize:vertical;}
+.btn{display:inline-block;width:100%;text-align:center;padding:13px 16px;border-radius:8px;
+  border:none;background:var(--accent);color:#fff;font-size:1rem;font-weight:600;
+  cursor:pointer;margin-top:18px;text-decoration:none;}
+.btn:active{background:var(--accent-dark);}
+.btn.secondary{background:transparent;border:1px solid var(--line);color:var(--text);margin-top:10px;}
+.result{display:none;margin-top:20px;}
+.result.show{display:block;}
+.msgbox{white-space:pre-wrap;background:var(--input-bg);border:1px solid var(--line);
+  border-radius:8px;padding:14px;font-size:.9rem;color:var(--text);margin-bottom:12px;}
+.actions{display:flex;gap:10px;flex-wrap:wrap;}
+.actions .btn{flex:1;min-width:140px;margin-top:0;}
+footer{margin-top:10px;color:var(--muted);font-size:.88rem;}
+footer .line{margin:4px 0;}
+footer a{color:var(--text);}
+.copied{color:var(--accent);font-size:.85rem;margin-top:6px;display:none;}
+.steps{counter-reset:step;list-style:none;padding:0;margin:0 0 4px;}
+.steps li{counter-increment:step;position:relative;padding:4px 0 4px 26px;font-size:.92rem;color:var(--muted);}
+.steps li::before{content:counter(step);position:absolute;left:0;top:4px;width:18px;height:18px;
+  border-radius:50%;background:var(--line);color:var(--text);font-size:.72rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="company">DORUK CONSTRUCTION WORK PLC</p>
+    <p class="tagline">Road Contractor &amp; Construction Material Supplier — Ethiopia</p>
+  </header>
+
+  <ul class="services">
+    <li>Road construction &amp; earthworks</li>
+    <li>Supply of construction materials</li>
+  </ul>
+
+  <div class="card">
+    <h2>Tell us what you need</h2>
+    <p class="sub">Select an option, leave your contact, and send it to us — no forms to fill, no sign-up.</p>
+
+    <label for="need">What do you need?</label>
+    <select id="need">
+      <option value="Road Construction / Earthworks">Road Construction / Earthworks</option>
+      <option value="Construction Material Supply">Construction Material Supply</option>
+      <option value="Both">Both</option>
+      <option value="Not sure yet">Not sure yet — need to discuss</option>
+    </select>
+
+    <label for="details">Short description or BOQ details (optional)</label>
+    <textarea id="details" placeholder="e.g. 3km gravel road, Oromia region — or list of materials and quantities if you have a BOQ"></textarea>
+
+    <label for="contact">Your phone, email, or Telegram username</label>
+    <input type="text" id="contact" placeholder="e.g. +251 9xx xxx xxx or @yourhandle">
+
+    <button class="btn" onclick="buildRequest()">Prepare Request</button>
+
+    <div class="result" id="result">
+      <label>Your message</label>
+      <div class="msgbox" id="msgbox"></div>
+      <div class="actions">
+        <button class="btn secondary" onclick="copyMsg()">Copy Message</button>
+        <a class="btn" id="tgBtn" href="#" target="_blank" rel="noopener">Open Telegram</a>
+        <a class="btn" id="mailBtn" href="#">Send via Email</a>
+      </div>
+      <p class="copied" id="copiedNote">Copied — paste it into Telegram or your email.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li>Select what you need above and leave your contact</li>
+      <li>Send the message via Telegram or Email</li>
+      <li>No BOQ? Just describe your need — we'll prepare one and send it back</li>
+    </ol>
+  </div>
+
+  <footer>
+    <div class="line">📞 +251 911 130 828</div>
+    <div class="line">✉️ dorukconstructionworkplc@gmail.com · supplyaddiss@gmail.com</div>
+    <div class="line">💬 Telegram: <a href="https://t.me/Itisrobel" target="_blank" rel="noopener">@Itisrobel</a></div>
+  </footer>
+</div>
+
+<script>
+function buildRequest(){
+  var need = document.getElementById('need').value;
+  var details = document.getElementById('details').value.trim();
+  var contact = document.getElementById('contact').value.trim();
+
+  var msg = "New request via Doruk Construction website\n";
+  msg += "Need: " + need + "\n";
+  if(details) msg += "Details: " + details + "\n";
+  msg += "Contact: " + (contact || "(not provided)");
+
+  document.getElementById('msgbox').textContent = msg;
+  document.getElementById('result').classList.add('show');
+
+  var tgBtn = document.getElementById('tgBtn');
+  tgBtn.href = "https://t.me/Itisrobel";
+
+  var mailTo = (need === "Construction Material Supply")
+    ? "supplyaddiss@gmail.com"
+    : "dorukconstructionworkplc@gmail.com";
+  var subject = encodeURIComponent("Request: " + need);
+  var body = encodeURIComponent(msg);
+  document.getElementById('mailBtn').href = "mailto:" + mailTo + "?subject=" + subject + "&body=" + body;
+
+  document.getElementById('result').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function copyMsg(){
+  var text = document.getElementById('msgbox').textContent;
+  var note = document.getElementById('copiedNote');
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(text).then(function(){
+      note.style.display='block';
+      setTimeout(function(){ note.style.display='none'; }, 2500);
+    });
+  }
+}
+</script>
+</body>
+</html>
