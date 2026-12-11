@@ -231,7 +231,7 @@ throw new Error("Submission failed");
 .catch(function () {
 statusBox.className = "form-status is-error";
 statusBox.textContent =
-"Could not send online right now. Please call +251 911 130 828 or email dorukconstructionworkplc@gmail.com directly.";
+"Could not send online right now. Please call +251 911 130 828 or email info@dorukgroup.et directly.";
 })
 .finally(function () {
 submitBtn.disabled = false;
