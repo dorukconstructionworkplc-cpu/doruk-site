@@ -1060,3 +1060,169 @@ max-height: calc(100vh - 70px);
 overflow-y: auto;
 }
 }
+
+/* --- Premium Mobile Contact & Call Buttons Override --- */
+.contact-card {
+  background: #ffffff;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: var(--radius-md, 10px);
+  padding: 14px 16px;
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.contact-card.contact-link {
+  border-left: 3px solid var(--accent, #b45309);
+  cursor: pointer;
+}
+
+.contact-card.contact-link:hover {
+  border-color: var(--accent, #b45309);
+  background: var(--bg-alt, #f8fafc);
+}
+
+.contact-card.contact-link:active {
+  transform: scale(0.985);
+  background: var(--bg-alt, #f8fafc);
+}
+
+.contact-card .contact-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted, #475569);
+  margin-bottom: 3px;
+}
+
+.contact-card .contact-value {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main, #0f172a);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.contact-card .contact-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 84px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm, 6px);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.contact-card[href^="tel:"] .contact-action {
+  background: var(--accent, #b45309);
+  color: #ffffff;
+  border: 1px solid var(--accent, #b45309);
+}
+
+.contact-card[href^="tel:"]:hover .contact-action,
+.contact-card[href^="tel:"]:active .contact-action {
+  background: var(--accent-hover, #92400e);
+  border-color: var(--accent-hover, #92400e);
+}
+
+.contact-card[href^="mailto:"] .contact-action {
+  background: var(--bg-alt, #f8fafc);
+  color: var(--accent, #b45309);
+  border: 1px solid var(--border-strong, #cbd5e1);
+}
+
+.contact-card[href^="mailto:"]:hover .contact-action {
+  border-color: var(--accent, #b45309);
+  background: #ffffff;
+}
+
+.messaging-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.messaging-row .btn.btn-outline.btn-block {
+  min-height: 50px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: #ffffff;
+  color: var(--text-main, #0f172a);
+  border: 1px solid var(--border-strong, #cbd5e1);
+  border-radius: var(--radius-md, 10px);
+  font-size: 14.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.messaging-row .btn.btn-outline.btn-block svg {
+  color: var(--accent, #b45309);
+  flex-shrink: 0;
+}
+
+.messaging-row .btn.btn-outline.btn-block strong {
+  font-weight: 700;
+  color: var(--text-main, #0f172a);
+}
+
+.messaging-row .btn.btn-outline.btn-block:hover {
+  border-color: var(--accent, #b45309);
+  background: var(--bg-alt, #f8fafc);
+}
+
+.messaging-row .btn.btn-outline.btn-block:active {
+  transform: scale(0.985);
+  background: var(--bg-alt, #f8fafc);
+}
+
+@media (min-width: 640px) {
+  .messaging-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-card,
+  .contact-card .contact-action,
+  .messaging-row .btn.btn-outline.btn-block {
+    transition: none;
+  }
+  .contact-card.contact-link:active,
+  .messaging-row .btn.btn-outline.btn-block:active {
+    transform: none;
+  }
+}
+
+/* Email card: keep the address on one line */
+.contact-card[href^="mailto:"] .contact-value {
+  font-size: 12px;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+.contact-card[href^="mailto:"] .contact-action {
+  min-width: 0;
+  padding: 0 12px;
+}
+.contact-card > div {
+  min-width: 0;
+}
