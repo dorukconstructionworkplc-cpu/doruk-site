@@ -1012,3 +1012,51 @@ transform: none;
 transition: none;
 }
 }
+
+/* Fixes: always show reveal items, wrap long email */
+.reveal, .reveal.is-visible, .reveal.visible, .reveal.in-view {
+opacity: 1 !important;
+transform: none !important;
+visibility: visible !important;
+}
+.contact-value {
+overflow-wrap: anywhere;
+word-break: normal;
+font-size: 14px;
+}
+.contact-card .contact-action {
+margin-left: auto;
+}
+@media (max-width: 420px) {
+.contact-value {
+font-size: 13px;
+}
+}
+
+/* Performance: remove blur that causes blank patches on phones */
+.site-header {
+background-color: #ffffff;
+-webkit-backdrop-filter: none;
+backdrop-filter: none;
+}
+.footer-logo-wrap {
+padding: 6px;
+}
+.footer-logo-wrap img {
+height: 40px;
+width: 40px;
+}
+
+/* Mobile menu: always visible when open */
+@media (max-width: 819px) {
+.site-nav.is-open {
+display: flex !important;
+position: fixed;
+top: 70px;
+left: 0;
+right: 0;
+z-index: 99;
+max-height: calc(100vh - 70px);
+overflow-y: auto;
+}
+}
