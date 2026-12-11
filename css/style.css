@@ -1231,3 +1231,55 @@ overflow-y: auto;
   white-space: nowrap;
   font-size: 15px;
 }
+
+/* Quote form polish */
+.form-panel {
+  background-color: #ffffff;
+  border-top: 3px solid #b7510c;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+}
+.field {
+  margin-bottom: 18px;
+}
+.field:last-of-type {
+  margin-bottom: 0;
+}
+.field label {
+  display: block;
+  margin-bottom: 6px;
+}
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #0f172a;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.field input::placeholder,
+.field textarea::placeholder {
+  font-size: 15px;
+  font-weight: 400;
+  color: #64748b;
+  opacity: 1;
+}
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: #b7510c;
+  box-shadow: 0 0 0 3px rgba(183, 81, 12, 0.18);
+}
+.field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+#quote-form #submit-btn {
+  width: 100%;
+  min-height: 52px;
+}
