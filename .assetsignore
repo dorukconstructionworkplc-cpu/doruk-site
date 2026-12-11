@@ -1,12 +1,8 @@
-.git
-.gitignore
-node_modules
-wrangler.jsonc
-.assetsignore
+context.txt
 BRIEF.md
 content.md
-context.txt
+reference
 bundle.sh
 optimize.sh
-reference
-index.backup.html
+wrangler.jsonc
+.git
