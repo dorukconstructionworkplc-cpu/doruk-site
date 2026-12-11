@@ -1226,3 +1226,8 @@ overflow-y: auto;
 .contact-card > div {
   min-width: 0;
 }
+
+.metric-box dd.fit-one {
+  white-space: nowrap;
+  font-size: 15px;
+}
