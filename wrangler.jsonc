@@ -3,10 +3,14 @@
   "main": "src/worker.js",
   "compatibility_date": "2025-01-01",
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
-  "d1_databases": [{ "binding": "DB", "database_name": "doruk-orders", "database_id": "e597e295-2794-4355-b1dd-a6ef8774bb66" }],
-  "vars": {
-    "BASE_URL": "https://developerportal.ethiotelebirr.et:38443/apiaccess/payment/gateway",
-    "WEB_URL": "https://developerportal.ethiotelebirr.et:38443/payment/web/paygate?",
-    "TELEBIRR_ENABLED": "true"
+  "previews": {
+    "vars": {
+      "BASE_URL": "https://developerportal.ethiotelebirr.et:38443/apiaccess/payment/gateway",
+      "WEB_URL": "https://developerportal.ethiotelebirr.et:38443/payment/web/paygate?",
+      "TELEBIRR_ENABLED": "true"
+    },
+    "d1_databases": [
+      { "binding": "DB", "database_id": "e597e295-2794-4355-b1dd-a6ef8774bb66" }
+    ]
   }
 }
