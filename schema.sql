@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, secret TEXT NOT NULL, phone TEXT NOT NULL, email TEXT NOT NULL, status TEXT NOT NULL, tx TEXT UNIQUE, created INTEGER NOT NULL);
+CREATE UNIQUE INDEX IF NOT EXISTS one_open ON orders(phone) WHERE status IN ('pending','paid');
