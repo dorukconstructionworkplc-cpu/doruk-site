@@ -7,7 +7,8 @@
     "vars": {
       "BASE_URL": "https://developerportal.ethiotelebirr.et:38443/apiaccess/payment/gateway",
       "WEB_URL": "https://developerportal.ethiotelebirr.et:38443/payment/web/paygate?",
-      "TELEBIRR_ENABLED": "true"
+      "TELEBIRR_ENABLED": "true",
+      "SITE_URL": "https://telebirr-preview-doruk-site.dorukgroup.workers.dev"
     },
     "d1_databases": [
       { "binding": "DB", "database_id": "e597e295-2794-4355-b1dd-a6ef8774bb66" }
