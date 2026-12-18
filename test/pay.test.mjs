@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert'; import fs from 'node:fs'; import crypto from 'node:crypto'; import { DatabaseSync } from 'node:sqlite';
-fs.copyFileSync('functions/api/[[path]].js', '/tmp/api.mjs'); const { onRequest } = await import('/tmp/api.mjs');
+fs.copyFileSync('functions/api/[[path]].js', process.env.TMPDIR+'/api.mjs'); const { onRequest } = await import(process.env.TMPDIR+'/api.mjs');
 test('payment, email, duplicates, verification', async () => {
   const sql = new DatabaseSync(':memory:'); sql.exec(fs.readFileSync('schema.sql','utf8'));
   const DB = { prepare: q => ({ bind: (...a) => ({ first: async () => sql.prepare(q).get(...a), run: async () => sql.prepare(q).run(...a) }) }) };
