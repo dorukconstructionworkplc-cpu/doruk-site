@@ -69,5 +69,5 @@ export async function onRequest({ request, env }) {
     const o = await find(m[1]);
     if (!o || request.headers.get('x-order-secret') !== o.secret) return json({ error: 'Order not found.' }, 404);
     return json({ status: await settle(env, o) });
-  } catch (e) { console.error(e.message); return json({ error: 'Something went wrong. Do not pay again; contact us.' }, 500); }
+  } catch (e) { console.error(e.message); return json({ error: 'Something went wrong. Do not pay again; contact us.', debug: String(e.message) }, 500); }
 }
