@@ -38,6 +38,7 @@ async function checkout(env, id) {
 async function settle(env, o) {
   if (o.status === 'paid') return 'paid';
   const v = await call(env, 'queryOrder', 'payment.queryorder', { merch_order_id: o.id });
+  if (v.order_status !== 'WAIT_PAY') console.log('QO', JSON.stringify(v));
   const tx = v.trans_id || v.payment_order_id;
   if (v.order_status !== 'PAY_SUCCESS' || v.merch_order_id !== o.id || Number(v.total_amount) !== 500 || v.trans_currency !== 'ETB' || !tx) return o.status;
   await env.DB.prepare("UPDATE orders SET status='paid', tx=? WHERE id=?").bind(tx, o.id).run();
